@@ -1,0 +1,35 @@
+@TicketManagement_HostAddress = http://localhost:5288
+
+###
+# @name createTicket
+POST {{TicketManagement_HostAddress}}/tickets
+Content-Type: application/json
+
+{ "title": "Login problem", "description": "I cannot log in" }
+
+###
+PATCH {{TicketManagement_HostAddress}}/tickets/{{createTicket.response.body.$.id}}/status
+Content-Type: application/json
+
+{ "status": "Closed", "resolution": "Fixed" }
+
+###
+PATCH {{TicketManagement_HostAddress}}/tickets/{{createTicket.response.body.$.id}}/status
+Content-Type: application/json
+
+{ "status": "InProgress" }
+
+###
+PATCH {{TicketManagement_HostAddress}}/tickets/{{createTicket.response.body.$.id}}/status
+Content-Type: application/json
+
+{ "status": "Closed", "resolution": "   " }
+
+###
+PATCH {{TicketManagement_HostAddress}}/tickets/{{createTicket.response.body.$.id}}/status
+Content-Type: application/json
+
+{ "status": "Closed", "resolution": "Password was reset" }
+
+###
+GET {{TicketManagement_HostAddress}}/tickets/{{createTicket.response.body.$.id}}
